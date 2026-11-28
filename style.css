@@ -334,6 +334,85 @@ footer p{ margin: 0 0 14px; }
 	transform: rotate(4deg);}
 
 
+
+/* ========================= Theme toggle ========================= */
+.theme-toggle{
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border-radius: 50%;
+	border: 1px solid var(--line);
+	background: rgba(255,255,255,.05);
+	color: var(--gold);
+	font-size: 16px;
+	cursor: pointer;
+	transition: transform .25s, border-color .2s, background .2s;}
+.theme-toggle:hover{ transform: rotate(-20deg) scale(1.08); border-color: var(--gold); }
+.theme-anim, .theme-anim *{ transition: background-color .4s, color .4s, border-color .4s !important; }
+
+/* ========================= Light theme ========================= */
+[data-theme="light"]{
+	--bg: #f4f1fb;
+	--panel: rgba(255, 255, 255, .82);
+	--panel-2: rgba(255, 255, 255, .95);
+	--line: rgba(40, 24, 90, .13);
+	--text: #1c1834;
+	--muted: #5c5878;
+	--purple: #8a3dff;
+	--pink: #d92f86;
+	--cyan: #0b84ad;
+	--gold: #b26b00;
+	--red: #df3348;
+	--blue: #2b72e0;
+	--shadow: 0 14px 40px rgba(60, 40, 120, .14);
+	--grad: linear-gradient(110deg, #e0388f, #8b3dff 48%, #0a9fcc);
+	color-scheme: light;}
+[data-theme="light"] body{
+	background:
+		radial-gradient(1200px 600px at 85% -10%, rgba(179,107,255,.20), transparent 60%),
+		radial-gradient(900px 500px at -10% 30%, rgba(95,227,255,.16), transparent 60%),
+		linear-gradient(rgba(244,241,251,.90), rgba(244,241,251,.95)),
+		url("Images/background image for all page(index, contact, aboutus, product).jpg") center / cover fixed;}
+[data-theme="light"] nav{ background: rgba(255,255,255,.78); }
+[data-theme="light"] .text, [data-theme="light"] .nav-icon a, [data-theme="light"] .theme-toggle, [data-theme="light"] .footer-icon a{ background: rgba(255,255,255,.7); }
+[data-theme="light"] nav img#logo{ filter: drop-shadow(0 2px 6px rgba(40,24,90,.35)); }
+[data-theme="light"] li a[aria-current="page"], [data-theme="light"] .btn:not(.ghost){ color: #fff; }
+[data-theme="light"] #hoyolab:hover{ color: #fff; }
+[data-theme="light"] .icontext{ background: rgba(255,240,210,.8); }
+/* Banners stay dark-ish so the white titles still read on top of the art */
+[data-theme="light"] header.banner::after{
+	background:
+		linear-gradient(180deg, rgba(20,14,40,.10) 0%, rgba(20,14,40,.35) 55%, rgba(244,241,251,.6) 88%, var(--bg) 100%),
+		radial-gradient(60% 60% at 50% 50%, rgba(20,14,40,.35), transparent 70%);}
+[data-theme="light"] .banner-text .eyebrow{ color: #9ff0ff; }
+[data-theme="light"] .banner-text .grad-text{ background-image: linear-gradient(110deg, #ff6fb5, #c38bff 45%, #5fe3ff); }
+[data-theme="light"] #banner_welcome strike{ color: #ffd36b; }
+[data-theme="light"] .hint{ background: rgba(255,255,255,.75); color: #3c3758; }
+[data-theme="light"] footer{ background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.9)); }
+[data-theme="light"] .honkai-material, [data-theme="light"] .grid-item1, [data-theme="light"] .grid-item2, [data-theme="light"] .grid-item3, [data-theme="light"] .grid-item4{
+	box-shadow: 0 10px 28px rgba(60,40,120,.12);}
+[data-theme="light"] .honkai-material img, [data-theme="light"] .grid-item1 > img, [data-theme="light"] .grid-item2 > img, [data-theme="light"] .grid-item3 > img, [data-theme="light"] .grid-item4 > img{
+	filter: drop-shadow(0 8px 14px rgba(60,40,120,.25));}
+[data-theme="light"] .rarity{ color: #fff; }
+/* Home */
+[data-theme="light"] #Notreal:hover h5{ color: var(--text); }
+[data-theme="light"] .topups li{ background: rgba(255,255,255,.7); }
+/* Products */
+[data-theme="light"] .grid-text strike{ color: #8d89a6; }
+[data-theme="light"] .grid-text input[type=number], [data-theme="light"] .input_contact input, [data-theme="light"] textarea{ background: #fff; }
+[data-theme="light"] .cart-bar{ background: rgba(255,255,255,.92); }
+[data-theme="light"] .cart-bar #cart-total{ color: var(--gold); }
+/* About */
+[data-theme="light"] .mine_story, [data-theme="light"] .hoyoverse_story, [data-theme="light"] .honkai_story{ color: #2e2a48; }
+[data-theme="light"] .hoyoverse_img{ filter: brightness(0); opacity: .85; }
+/* Contact */
+[data-theme="light"] .form-actions input[type=submit]{ color: #fff; }
+[data-theme="light"] #form-note{ color: #0f8a46; }
+/* Joke checkout page */
+[data-theme="light"] .receipt{ background: rgba(255,255,255,.85); }
+
 /* ========================= Easter-egg motion off for people who prefer it ========================= */
 @media (prefers-reduced-motion: reduce){
 	*{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -349,7 +428,8 @@ footer p{ margin: 0 0 14px; }
 	.nav-icon{ position: absolute; top: 12px; left: 12px; right: 12px; gap: 8px; pointer-events: none; }
 	.nav-icon > *{ pointer-events: auto; }
 	.nav-icon a{ width: 34px; height: 34px; }
-	.nav-icon a:first-child{ margin-left: auto; }
+	.nav-icon > :first-child{ margin-left: auto; }
+	.theme-toggle{ width: 34px; height: 34px; font-size: 14px; }
 	.icontext{ order: -1; font-size: 9px; padding: 4px 7px; max-width: 96px; }
 }
 @media (max-width: 600px){
