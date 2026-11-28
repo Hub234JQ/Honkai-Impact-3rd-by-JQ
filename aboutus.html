@@ -5,77 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Us</title>
 
+<meta name="theme-color" content="#090914">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet" type="text/css">
 
 <script src="https://kit.fontawesome.com/2baee78e46.js" crossorigin="anonymous"></script>
 
 <style>
-/* About Us banner */
-	#banner_aboutus{
-		font-size: clamp(44px, 9vw, 100px);
-		color: white;
-		text-shadow: 0 4px 18px rgba(0,0,0,.6);}
-	header.banner > img{ object-fit: contain; max-height: 70vh; }
+/* ---------- About ---------- */
+	header.banner > img{ object-fit: contain; max-height: 60vh; }
+	#banner_aboutus{ font: 900 clamp(44px, 9vw, 110px)/1 var(--font-display); }
 
-/* Story blocks */
 	.story-block{
-		border-radius: 40px;
-		padding: 20px clamp(16px, 4vw, 50px);
-		margin-top: 32px;}
-	#main_about_me{ background-color: coral; }
-	#main_about_hoyoverse{ background-color: gray; }
-	#main_about_honkai_impact{ background-color: cornflowerblue; }
+		--acc: var(--pink);
+		position: relative;
+		margin-top: 28px;
+		padding: 30px clamp(20px, 4vw, 44px);
+		border-radius: 24px;
+		background: var(--panel);
+		border: 1px solid var(--line);
+		box-shadow: var(--shadow);
+		overflow: hidden;}
+	.story-block::before{ content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--acc); box-shadow: 0 0 24px var(--acc); }
+	#main_about_me{ --acc: var(--pink); }
+	#main_about_hoyoverse{ --acc: var(--cyan); }
+	#main_about_honkai_impact{ --acc: var(--purple); }
 
-/* Titles */
-	.about_me, .about_hoyoverse, .about_honkai_impact{
-		font-size: clamp(30px, 5vw, 50px);
-		text-align: center;
-		margin: 10px 0 16px;}
-	.about_me{ color: aliceblue; }
-	.about_hoyoverse, .about_honkai_impact{ color: white; }
+	.about_me, .about_hoyoverse, .about_honkai_impact{ font: 800 clamp(24px, 3.4vw, 34px)/1.2 var(--font-display); margin: 0 0 16px; text-align: left !important; margin-left: 0 !important; color: var(--text) !important; }
+	.mine_story, .hoyoverse_story, .honkai_story{ margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.75; color: #d6d5ea; background: none !important; padding: 0 !important; border-radius: 0 !important; }
+	.mine_story strong, .hoyoverse_story strong, .honkai_story strong{ color: var(--gold); }
+	.hoyoverse_img{ display: block; width: min(300px, 70%); height: auto; margin: 0 0 18px; filter: brightness(0) invert(1); opacity: .9; transition: filter .3s, opacity .3s; }
+	.hoyoverse_img:hover{ filter: none; opacity: 1; }
 
-/* Stories */
-	.mine_story, .hoyoverse_story, .honkai_story{
-		font-size: clamp(16px, 1.6vw, 20px);
-		color: black;
-		line-height: 1.6;
-		padding: 20px clamp(16px, 4vw, 50px);
-		border-radius: 40px;
-		margin: 0;}
-	.mine_story{ background-color: silver; }
-	.hoyoverse_story, .honkai_story{ background-color: lightblue; }
-
-/* hoyoverse img */
-	.hoyoverse_img{ display: block; width: min(320px, 80%); height: auto; margin: 0 auto 16px; }
-
-/* About video */
-	#about{
-		background-color: white;
-		color: black;
-		font-size: clamp(14px, 1.6vw, 20px);
-		padding: 16px clamp(16px, 4vw, 50px);
-		border-radius: 20px;
-		margin-top: 32px;
-		text-align: center;}
-	.videos{
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 20px;
-		margin-top: 20px;}
+	#about{ margin: 64px 0 0; text-align: center; }
+	#about h2{ font: 800 clamp(20px, 3vw, 30px)/1.3 var(--font-display); margin: 0; }
+	.videos{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 24px; }
 	#main_video1, #main_video2, #main_video3{
-		padding: 16px;
-		border-radius: 30px;
-		display: flex;
-		flex-direction: column;}
-	#main_video1{ background-color: orange; }
-	#main_video2{ background-color: gray; }
-	#main_video3{ background-color: darkred; }
-	.about_video1, .about_video2, .about_video3{ text-align: center; font-size: 18px; margin: 4px 0 12px; }
-	.about_video1{ color: #035e66; }
-	.about_video2{ color: wheat; }
-	.about_video3{ color: yellow; }
+		--acc: var(--gold);
+		display: flex; flex-direction: column;
+		padding: 16px; border-radius: 22px;
+		background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+		transition: transform .25s, border-color .25s;}
+	#main_video2{ --acc: var(--cyan); }
+	#main_video3{ --acc: var(--red); }
+	#main_video1:hover, #main_video2:hover, #main_video3:hover{ transform: translateY(-5px); border-color: var(--acc); }
+	.about_video1, .about_video2, .about_video3{ font: 700 15px/1.4 var(--font-body); margin: 0 0 14px; text-align: left; color: var(--acc) !important; }
 	.videos iframe{ width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; margin-top: auto; }
-	header.banner > img{ max-height: 55vh; }
 </style>
 </head>
 <body>
@@ -102,7 +79,7 @@
 <!-- Banner: About Me -->
 <header class="banner">
 		<img src="Images/hoyocircle(aboutus).jpg" alt="HoYoverse characters" id="banner_hoyocircle">
-		<div class="banner-text"><h1 id="banner_aboutus">About Us</h1></div>
+		<div class="banner-text"><p class="eyebrow">Who made this</p><h1 id="banner_aboutus" class="grad-text">About Us</h1></div>
 </header>
 	
 	
@@ -138,7 +115,7 @@
 		
 <section>
 	<div id="about">
-		<h2>Honkai Impact 3rd Video: story of Honkai, gameplay and latest trailer enjoy:)</h2>
+		<p class="eyebrow">Watch</p><h2>Story, gameplay &amp; the latest trailer. Enjoy :)</h2>
 	</div>
 </section>
 
