@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product</title>
 
 <link href="style.css" rel="stylesheet" type="text/css">
@@ -14,133 +15,86 @@
 		-webkit-text-stroke: 1px gold;
 		color: white;
 		text-align: center;
-		margin-top: -600px;
-		font-size: 60px;}
-	
-/* Banner text: welcome hover animation */	
-	#banner_welcome:hover{
-		color:  black;}
-	
-/* main grid item row 1 */	
-	#main-grid-item1{
-		display: grid;
-		grid-template-columns: 15% 15% 15% 15% 15%;
-		justify-content: center;
-		gap:100px;
-		margin-top:400px;}
-	
-/* main grid item row 2 */	
-	#main-grid-item2{
-		display: grid;
-		grid-template-columns: 15% 15% 15% 15% 15%;
-		justify-content: center;
-		gap:100px;
-		margin-top:40px;}	
-	
-/* main grid item row 3 */	
-	#main-grid-item3{
-		display: grid;
-		grid-template-columns: 15% 15% 15% 15% 15%;
-		justify-content: center;
-		gap:100px;
-		margin-top:40px;}
+		font-size: clamp(18px, 3.4vw, 44px);
+		line-height: 1.35;
+		text-shadow: 0 3px 14px rgba(0,0,0,.75);
+		max-width: 1100px;}
+	#banner_welcome:hover{ color: black; }
 
-/* main grid item row 4 */	
-	#main-grid-item4{
+/* Item rows */
+	.item-row{
 		display: grid;
-		grid-template-columns: 15% 15% 15% 15% 15%;
-		justify-content: center;
-		gap:100px;
-		margin-top:40px;}
-	
-/* grid item row 1 */	
-	.grid-item1{
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 22px;
+		margin-top: 32px;}
+
+/* Item cards (each row keeps its 2022 colour) */
+	.grid-item1, .grid-item2, .grid-item3, .grid-item4{
 		text-align: center;
-		background-color: cornflowerblue;
-		border-radius: 20px;}
-	
-/* grid item row 2 */	
-	.grid-item2{
-		text-align: center; 
-		background-color: mediumpurple;
-		border-radius: 20px;}
-	
-/* grid item row 3 */	
-	.grid-item3{
-		text-align: center; 
-		background-color:goldenrod;
-		border-radius: 20px;}
-	
-/* grid item row 4 */	
-	.grid-item4{
-		text-align: center; 
-		background-color:indianred;
-		border-radius: 20px;}
-	
-/* grid item: text */	
+		border-radius: 20px;
+		padding: 10px;
+		display: flex;
+		flex-direction: column;
+		transition: transform .2s;}
+	.grid-item1:hover, .grid-item2:hover, .grid-item3:hover, .grid-item4:hover{ transform: translateY(-4px); }
+	.grid-item1{ background-color: cornflowerblue; }
+	.grid-item2{ background-color: mediumpurple; }
+	.grid-item3{ background-color: goldenrod; }
+	.grid-item4{ background-color: indianred; }
+	.grid-item1 img, .grid-item2 img, .grid-item3 img, .grid-item4 img{
+		width: 100%; max-width: 200px; height: auto; margin: 0 auto 10px; padding: 0 !important;}
+
+/* grid item: text */
 	.grid-text{
 		background-color: skyblue;
-		text-decoration: none;}
-	
-/* grid item: link*/	
-	.grid-text a{
-		color: mediumpurple;
-		text-decoration: none;}
-	
-/* grid item: link hover animation */	
-	.grid-text a:hover{
-		background-color: lightcyan;}
-	
-/* button: buy */
-	#buy{
-		font-size: 30px;
-		float: left;
-		text-decoration: none;
-		background-color: black;
-		color:aliceblue;
-		padding: 25px 50px;
-		position: absolute;
-		left: 900px;
-		bottom: -2300px;
-		border-radius: 20px;}
-	
-	
-/* transparent text */
-	.do-not-enter{
-		opacity: 0%;}
-	
-/* transparent text hover animation */	
-	.do-not-enter:hover{
-		opacity: 100%;}
-
+		border-radius: 12px;
+		padding: 10px 8px;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		line-height: 1.4;}
+	.grid-text a{ color: #4b2a9e; font-weight: 700; text-decoration: underline; }
+	.grid-text a:hover{ background-color: lightcyan; }
+	.grid-text form{ margin-top: auto; }
 
 /* input, reset style */
-	input, reset{
+	.grid-text input[type=number]{
 		border: 1px solid white;
 		border-radius: 5px;
-		width: 100px;}
-	
-/* input, reset style */	
-	input[type=number]{
-    	-moz-appearance: textfield;}
-	
-/* input, reset style */
+		width: 80px;
+		padding: 4px;
+		-moz-appearance: textfield;
+		appearance: textfield;}
 	input::-webkit-outer-spin-button,
-	input::-webkit-inner-spin-button{
-    	-webkit-appearance: none;
-    	margin: 0;}
-	
-	
-/* button: buy hover animation */	
-	#buy:hover{
-		background-color: gray;
-		color: black;
+	input::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+	.grid-text input[type=reset]{
+		border: 1px solid white;
+		border-radius: 5px;
+		padding: 4px 14px;
+		cursor: pointer;}
+
+/* transparent text (easter egg) */
+	.do-not-enter{ opacity: 0%; margin: 4px 0; font-size: 12px; }
+	.do-not-enter:hover{ opacity: 100%; }
+
+/* button: buy */
+	.buy-row{ text-align: center; margin-top: 40px; }
+	#buy{
+		display: inline-block;
+		font-size: 30px;
+		font-weight: 700;
+		text-decoration: none;
+		background-color: black;
+		color: aliceblue;
+		padding: 18px 60px;
 		border-radius: 20px;}
-	
-	
-/*(Important) Footer style */
-footer{
-	bottom:-2500px;}
+	#buy:hover{ background-color: gray; color: black; }
+	@media (max-width: 600px){
+		.item-row{ grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+		.grid-text{ font-size: 13px; }
+		#buy{ font-size: 24px; padding: 14px 44px; }
+	}
 </style>
 </head>
 <body>
@@ -154,7 +108,7 @@ footer{
 	<ul class="text">
 		<li><a href="index.html"><strong>Home</strong></a></li>
 		<li><a href="aboutus.html"><strong>About</strong></a></li>
-		<li><a href="#"><strong>| Products |</strong></a></li>
+		<li><a href="products.html" aria-current="page"><strong>Products</strong></a></li>
 		<li><a href="contactus.html"><strong>Contact</strong></a></li>
 		<li><a href="https://www.hoyolab.com/home" target="_blank" id="hoyolab"><strong>Hoyolab</strong></a></li>
 	</ul>
@@ -162,77 +116,76 @@ footer{
 
 <!-- Navigation icon -->		  
 	<div class="nav-icon">
-		<i><a href="https://account.hoyoverse.com/#/login?cb_route=%2Faccount%2FaccountInfo" target="_blank"><i class="fa-regular fa-circle-user fa-2x"></i></a></i>
+		<a aria-label="HoYoverse account (real site)" href="https://account.hoyoverse.com/#/login?cb_route=%2Faccount%2FaccountInfo" target="_blank"><i class="fa-regular fa-circle-user fa-2x"></i></a>
 		
-		<i><a href="https://www.codashop.com/en-sg/honkai-impact-3" target="_blank"><i class="fa-solid fa-cart-shopping fa-2x"></i></a></i>
+		<a aria-label="Top up on Codashop (real site)" href="https://www.codashop.com/en-sg/honkai-impact-3" target="_blank"><i class="fa-solid fa-cart-shopping fa-2x"></i></a>
 		<p class="icontext"><strong>Warning!!</strong><br>Do not login<br> or buy anything</p>
 	</div>
 </nav>
 
 <!-- Banner -->	
-<header>
-	<img src="Images/herrsercher of Sentience(Productpage).png" alt="banner_scammer" width="100%">
-	
-  <h1 id="banner_welcome">Hi my name is Herrscher of Sentience and this black Phoenix is my buddy <strike>in crime</strike> and Welcome to<br>My <strike>Overprice, scamming and</strike> legitimate <br>Material shop </h1>
+<header class="banner">
+	<img src="Images/herrsercher of Sentience(Productpage).png" alt="Herrscher of Sentience with the black phoenix">
+	<div class="banner-text"><h1 id="banner_welcome">Hi my name is Herrscher of Sentience and this black Phoenix is my buddy <strike>in crime</strike> and Welcome to<br>My <strike>Overprice, scamming and</strike> legitimate <br>Material shop </h1></div>
 </header>
 	
 <!-- grid row 1 -->		
-<main>	
+<main class="wrap">	
 <section>
-	<div id="main-grid-item1">
+	<div id="main-grid-item1" class="item-row">
 	
 	<div class="grid-item1">
 		<img src="Images/Honkai material/Sakura_Peach_Cake.jpeg" alt="Sakura Peach Cake" style="padding: 10px">
-		<p class="grid-text"><strong>Sakura Peach Cake</strong> <br>1000 Crystal x 1<br>
+		<div class="grid-text"><strong>Sakura Peach Cake</strong> <br>1000 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Sakura_Peach_Cake" target="_blank">Description</a>
 		<form>
-		1000 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		1000 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item1">
-		<img src="Images/Honkai material/10_Crystal_Giftbox.jpeg" alt="10 Crystals Box" style="padding: 10px"><p class="grid-text"><strong>10 Crystals Box</strong><br>20 Crystal x 1<br><a href="https://honkaiimpact3.fandom.com/wiki/10_Crystals_Box" target="_blank">Description</a>
+		<img src="Images/Honkai material/10_Crystal_Giftbox.jpeg" alt="10 Crystals Box" style="padding: 10px"><div class="grid-text"><strong>10 Crystals Box</strong><br>20 Crystal x 1<br><a href="https://honkaiimpact3.fandom.com/wiki/10_Crystals_Box" target="_blank">Description</a>
 		<form>
-		20 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		20 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item1">
-		<img src="Images/Honkai material/500K_Coins.jpeg" alt="500K Coin" style="padding: 10px"><p class="grid-text"><strong>500K Coin</strong><br>100 Crystal x 1<br>
+		<img src="Images/Honkai material/500K_Coins.jpeg" alt="500K Coin" style="padding: 10px"><div class="grid-text"><strong>500K Coin</strong><br>100 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/500K_Coins" target="_blank">Description</a>
 		<form>
-		100 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		100 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>	
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item1">
-		<img src="Images/Honkai material/Advanced_Skill_Material.jpeg" alt="Advanced Skill Material" style="padding: 10px"><p class="grid-text"><strong>Advanced Skill Material</strong><br>200 Crystal x 1<br>
+		<img src="Images/Honkai material/Advanced_Skill_Material.jpeg" alt="Advanced Skill Material" style="padding: 10px"><div class="grid-text"><strong>Advanced Skill Material</strong><br>200 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Advanced_Skill_Material" target="_blank">Description</a>
 		<form>
-		200 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		200 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>			
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item1">
-		<img src="Images/Honkai material/SSS Trial Card Option.jpeg" alt="SSS Trial Card Option" style="padding: 10px"><p class="grid-text"><strong>SSS Trial Card Option</strong><br>800 Crystal x 1<br>
+		<img src="Images/Honkai material/SSS Trial Card Option.jpeg" alt="SSS Trial Card Option" style="padding: 10px"><div class="grid-text"><strong>SSS Trial Card Option</strong><br>800 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/SSS_Trial_Card_Option" target="_blank">Description</a>
 		<form>
-		800 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		800 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	</div>
 </section>	
@@ -240,60 +193,60 @@ footer{
 	
 <!-- grid row 2 -->	
 <section>
-<div id="main-grid-item2">
+<div id="main-grid-item2" class="item-row">
 	
 	<div class="grid-item2">
-		<img src="Images/Honkai material/300_Crystals.jpeg" alt="300 Crystals" style="padding: 10px"><p class="grid-text"><strong>300 Crystals</strong><br>offer 22% discount<br> <strike>450 Crystal</strike> 350 Crystal x 1<br>
+		<img src="Images/Honkai material/300_Crystals.jpeg" alt="300 Crystals" style="padding: 10px"><div class="grid-text"><strong>300 Crystals</strong><br>offer 22% discount<br> <strike>450 Crystal</strike> 350 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/300_Crystals" target="_blank">Description</a>
 		<form>
-		350 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		350 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	
 	
 	<div class="grid-item2">
-		<img src="Images/Honkai material/A-rank_Valkyrie_Lucky_Chest.jpeg" alt="A-rank Valkyrie Lucky Chest" style="padding: 10px"><p class="grid-text"><strong>A-rank Valkyrie Lucky Chest</strong><br>offer 55% discount<br><strike>1000 Crystal</strike> 450 Crystal x 1<br>
+		<img src="Images/Honkai material/A-rank_Valkyrie_Lucky_Chest.jpeg" alt="A-rank Valkyrie Lucky Chest" style="padding: 10px"><div class="grid-text"><strong>A-rank Valkyrie Lucky Chest</strong><br>offer 55% discount<br><strike>1000 Crystal</strike> 450 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/A-rank_Valkyrie_Lucky_Chest" target="_blank">Description</a>
 		<form>
-		450 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		450 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item2">
-		<img src="Images/Honkai material/Ancient_Gift_Box.jpeg" alt="Ancient Gift Box" style="padding: 10px"><p class="grid-text"><strong>Ancient Gift Box</strong><br>offer 31% discount<br><strike>800 Crystal</strike> 550 Crystal x 1<br>
+		<img src="Images/Honkai material/Ancient_Gift_Box.jpeg" alt="Ancient Gift Box" style="padding: 10px"><div class="grid-text"><strong>Ancient Gift Box</strong><br>offer 31% discount<br><strike>800 Crystal</strike> 550 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Ancient_Gift_Box" target="_blank">Description</a>
 		<form>
-		550 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		550 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 
 	<div class="grid-item2">
-		<img src="Images/Honkai material/A Cake As Gorgeous As Dancing Petals.jpeg" alt="A Cake as Gorgeous As Dancing Petals" style="padding: 10px"><p class="grid-text"><strong>A Cake As Gorgeous As Dancing Petals</strong><br>offer 30% discount<br> <strike>500 Crystal</strike> 350 Crystal x 1<br>
+		<img src="Images/Honkai material/A Cake As Gorgeous As Dancing Petals.jpeg" alt="A Cake as Gorgeous As Dancing Petals" style="padding: 10px"><div class="grid-text"><strong>A Cake As Gorgeous As Dancing Petals</strong><br>offer 30% discount<br> <strike>500 Crystal</strike> 350 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/A_Cake_As_Gorgeous_As_Dancing_Petals" target="_blank">Description</a>
 		<form>
-		350 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		350 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	
 
 	<div class="grid-item2">
-		<img src="Images/Honkai material/Valkyrie Gacha.jpeg" alt="Valkyrie Gacha" style="padding: 10px"><p class="grid-text"><strong>Valkyrie Gacha</strong><br>offer 50% discount<br> <strike>100 Crystal</strike> 50 Crystal x 1<br>
+		<img src="Images/Honkai material/Valkyrie Gacha.jpeg" alt="Valkyrie Gacha" style="padding: 10px"><div class="grid-text"><strong>Valkyrie Gacha</strong><br>offer 50% discount<br> <strike>100 Crystal</strike> 50 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Valkyrie_Gacha" target="_blank">Description</a>
 		<form>
-		50 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		50 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	</div>
 </section>
@@ -301,60 +254,60 @@ footer{
 
 <!-- grid row 3 -->	
 <section>
-	<div id="main-grid-item3">
+	<div id="main-grid-item3" class="item-row">
 	
 	<div class="grid-item3">
-		<img src="Images/Honkai material/Weapon Resonance.jpeg" alt="Weapon Resonance" style="padding: 10px"><p class="grid-text"><strong>Weapon Resonance</strong><br>50 Crystal x 1<br>
+		<img src="Images/Honkai material/Weapon Resonance.jpeg" alt="Weapon Resonance" style="padding: 10px"><div class="grid-text"><strong>Weapon Resonance</strong><br>50 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Weapon_Resonance" target="_blank">Description</a>
 		<form>
-		50 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		50 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	
 	
 	<div class="grid-item3">
-		<img src="Images/Honkai material/Honkai Piece.jpeg" alt="Honkai Piece" style="padding: 10px"><p class="grid-text"><strong>Honkai Piece</strong><br>offer 80% discount<br><strike>25 Crystal</strike> 5 Crystal x 1<br>
+		<img src="Images/Honkai material/Honkai Piece.jpeg" alt="Honkai Piece" style="padding: 10px"><div class="grid-text"><strong>Honkai Piece</strong><br>offer 80% discount<br><strike>25 Crystal</strike> 5 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Honkai_Piece" target="_blank">Description</a>
 		<form>
-		5 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		5 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item3">
-		<img src="Images/Honkai material/Ancient Willpower.jpeg" alt="Ancient Willpower" style="padding: 10px"><p class="grid-text"><strong>Ancient Willpower</strong><br>offer discount 50%<br> <strike>300 Crystal</strike> 150 Crystal x 1<br>
+		<img src="Images/Honkai material/Ancient Willpower.jpeg" alt="Ancient Willpower" style="padding: 10px"><div class="grid-text"><strong>Ancient Willpower</strong><br>offer discount 50%<br> <strike>300 Crystal</strike> 150 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Ancient_Willpower" target="_blank">Description</a>
 		<form>
-		150 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		150 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 
 	<div class="grid-item3">
-		<img src="Images/Honkai material/Main_Character_(APHO)_(Icon).jpeg" alt="Main_Character (APHO)" width="215px" style="padding: 10px"><p class="grid-text"><strong>APHO Avatar Bundle (X-Member)</strong><br>offer discount 30%<br> <strike>8000 Crystal</strike> 5590 Crystal<br>
+		<img src="Images/Honkai material/Main_Character_(APHO)_(Icon).jpeg" alt="Main_Character (APHO)" width="215px" style="padding: 10px"><div class="grid-text"><strong>APHO Avatar Bundle (X-Member)</strong><br>offer discount 30%<br> <strike>8000 Crystal</strike> 5590 Crystal<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/APHO_Avatar_Bundle_(X-Member)" target="_blank">Description</a>
 		<form>
-		5590 Crystal x <input type="number" placeholder="Enter number..." min="0" max="1" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		5590 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" max="1" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	
 
 	<div class="grid-item3">
-		<img src="Images/Honkai material/Raiden_Mei_(APHO)_(Icon).jpeg" alt="Raiden Mei (APHO)"  width="215px" style="padding: 10px"><p class="grid-text"><strong>APHO Avatar Bundle (Mei)</strong><br>offer discount 30%<br> <strike>10000 Crystal</strike> 6930 Crystal<br>
+		<img src="Images/Honkai material/Raiden_Mei_(APHO)_(Icon).jpeg" alt="Raiden Mei (APHO)"  width="215px" style="padding: 10px"><div class="grid-text"><strong>APHO Avatar Bundle (Mei)</strong><br>offer discount 30%<br> <strike>10000 Crystal</strike> 6930 Crystal<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/APHO_Avatar_Bundle_(Mei)" target="_blank">Description</a>
 		<form>
-		6930 Crystal x <input type="number" placeholder="Enter number..." min="0" max="1" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		6930 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" max="1" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	</div>
 </section>
@@ -362,68 +315,68 @@ footer{
 
 <!-- grid row 4 -->
 <section>
-	<div id="main-grid-item4">
+	<div id="main-grid-item4" class="item-row">
 	
 	<div class="grid-item4">
-		<img src="Images/Honkai material/Herrscher_of_the_Void_Soul.png" alt="Herrscher of the Void Soul" style="padding: 10px"><p class="grid-text"><strong>Herrscher of the Void Soul</strong><br>20 Crystal x 1<br>
+		<img src="Images/Honkai material/Herrscher_of_the_Void_Soul.png" alt="Herrscher of the Void Soul" style="padding: 10px"><div class="grid-text"><strong>Herrscher of the Void Soul</strong><br>20 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Herrscher_of_the_Void_Soul" target="_blank">Description</a>
 		<form>
-		20 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		20 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	
 	
 	<div class="grid-item4">
-		<img src="Images/Honkai material/Herrscher_of_Flamescion_Fragment.png" alt="Herrscher of Flamescion Fragment" style="padding: 10px"><p class="grid-text"><strong>Herrscher of Flamescion Fragment</strong><br>offer 58% discount<br><strike>250 Crystal</strike> 105 Crystal x 1<br>
+		<img src="Images/Honkai material/Herrscher_of_Flamescion_Fragment.png" alt="Herrscher of Flamescion Fragment" style="padding: 10px"><div class="grid-text"><strong>Herrscher of Flamescion Fragment</strong><br>offer 58% discount<br><strike>250 Crystal</strike> 105 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Herrscher_of_Flamescion_Fragment" target="_blank">Description</a>
 		<form>
-		105 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		105 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 	
 	<div class="grid-item4">
-		<img src="Images/Honkai material/Herrscher_of_Sentience_Soul.png" alt="Herrscher of Sentience Soul" style="padding: 10px"><p class="grid-text"><strong>Herrscher of Sentience Soul</strong><br>offer discount 30%<br> <strike>500 Crystal</strike> 350 Crystal x 1<br>
+		<img src="Images/Honkai material/Herrscher_of_Sentience_Soul.png" alt="Herrscher of Sentience Soul" style="padding: 10px"><div class="grid-text"><strong>Herrscher of Sentience Soul</strong><br>offer discount 30%<br> <strike>500 Crystal</strike> 350 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Herrscher_of_Sentience_Soul" target="_blank">Description</a>
 		<form>
-		350 Crystal x <input type="number" placeholder="Enter number..." min="0" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		350 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 		
 
 	<div class="grid-item4">
-		<img src="Images/Honkai material/Herrscher_of_Thunder_Soul.png" alt="Herrscher of Thunder Soul" style="padding: 10px"><p class="grid-text"><strong>Herrscher of Thunder Soul</strong><br>offer discount 41%<br> <strike>300 Crystal</strike> 175 Crystal x 1<br>
+		<img src="Images/Honkai material/Herrscher_of_Thunder_Soul.png" alt="Herrscher of Thunder Soul" style="padding: 10px"><div class="grid-text"><strong>Herrscher of Thunder Soul</strong><br>offer discount 41%<br> <strike>300 Crystal</strike> 175 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Herrscher_of_Thunder_Soul" target="_blank">Description</a>
 		<form>
-		175 Crystal x <input type="number" placeholder="Enter number..." min="0" max="1" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		175 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" max="1" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	
 
 	<div class="grid-item4">
-		<img src="Images/Honkai material/Herrscher_of_Reason_Soul.png" alt="Herrscher of Reason Soul" style="padding: 10px"><p class="grid-text"><strong>Herrscher of Reason Soul</strong><br>offer discount 25%<br> <strike>750 Crystal</strike> 560 Crystal x 1<br>
+		<img src="Images/Honkai material/Herrscher_of_Reason_Soul.png" alt="Herrscher of Reason Soul" style="padding: 10px"><div class="grid-text"><strong>Herrscher of Reason Soul</strong><br>offer discount 25%<br> <strike>750 Crystal</strike> 560 Crystal x 1<br>
 		<a href="https://honkaiimpact3.fandom.com/wiki/Herrscher_of_Reason_Soul" target="_blank">Description</a>
 		<form>
-		560 Crystal x <input type="number" placeholder="Enter number..." min="0" max="1" size="12" ><input type="checkbox"><br><p class="do-not-enter">(do not enter, it will reset)</p>
+		560 Crystal x <input type="number" placeholder="Qty" aria-label="Quantity" min="0" max="1" size="12" ><input type="checkbox" aria-label="Select"><br><p class="do-not-enter">(do not enter, it will reset)</p>
 		<input type="reset" value="Clear">
 		</form>
-		</p>
+		</div>
 	</div>
 	</div>
 </section>
 	
 
 <!-- Button: buy -->
-<section>
-	<a href="Buyingpage.html"><h1 id="buy">Buy</h1></a>
+<section class="buy-row">
+	<a href="Buyingpage.html" id="buy">Buy</a>
 </section>
 </main>
 	
@@ -432,7 +385,7 @@ footer{
 <footer>
 		<p>Copyright&copy;2022 Honkai Impact 3rd Fan-made by Kok Jun Qi. Want to play Honkai Impact, click 
 
-		<a href="https://honkaiimpact3.hoyoverse.com/global/en-us/download?utm_source=fab" target="new" class="link"><strong>here</strong></a></p>
+		<a href="https://honkaiimpact3.hoyoverse.com/global/en-us/download?utm_source=fab" target="_blank" class="link"><strong>here</strong></a></p>
 		
 	<div class="footer-icon">
 		<a href="https://www.instagram.com/honkaiimpact3rd/" target="_blank"><i class="fa-brands fa-instagram"></i></a>

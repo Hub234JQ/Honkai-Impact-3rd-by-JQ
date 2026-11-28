@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home</title>
 
 <link href="style.css" rel="stylesheet" type="text/css">
@@ -9,92 +10,77 @@
 <script src="https://kit.fontawesome.com/2baee78e46.js" crossorigin="anonymous"></script>
 
 <style>
-	
-	
-/*(DO NOT TOUCH!) Welcome introduction style*/
-	main h1{
-		text-align: center;
-		margin-top: 150px;}
-	
-	
-/*(DO NOT TOUCH!) Banner text style*/
-	#welcome{
-		-webkit-text-stroke: 5px black;
-		font-size: 40px;
-		position: absolute;
-		top: 270px;
-		left: 400px;
-		color:floralwhite;}
-	
-/*(DO NOT TOUCH!) Banner text hover animation style*/
-	#welcome:hover{
-		color:indianred;
-		background-image: url("Images/Gif/honkai-impact-dance.gif")}
-	
-/*(DO NOT TOUCH!) Banner text active animation style*/
-	#welcome:active{
-		color:white;}
-	
-	
-/*(DO NOT TOUCH!) Introduction style*/
+/* Banner text style (hover effects kept from 2022) */
+	#welcome{ text-decoration: none; }
+	#welcome h1{
+		-webkit-text-stroke: 2px black;
+		paint-order: stroke fill;
+		font-size: clamp(26px, 5vw, 56px);
+		color: floralwhite;
+		text-shadow: 0 4px 18px rgba(0,0,0,.6);}
+	#welcome:hover h1{
+		color: indianred;
+		background-image: url("Images/Gif/honkai-impact-dance.gif");
+		background-size: cover;}
+	#welcome:active h1{ color: white; }
+
+/* Introduction style */
 	#Notreal{
-		font-size: 30px;
-		color: black;}
-	
-/*(DO NOT TOUCH!) Introduction hover animation style*/
-	#Notreal:hover{
-		color: aliceblue;
-		font-size: 32px;}
-	
-	
-/*(DO NOT TOUCH!) Honkai Crystal img style*/
-	.Crystal{
-		position: absolute;
-		right:1670px ;
-		left:;
-		top: ;
-		bottom:-650px ;}
-	
-	
-/*(DO NOT TOUCH!) Honkai material style*/
-	#main_honkai-material{
-		margin-bottom: -120px;
-		margin-left: 650px;}
-	
-/*(DO NOT TOUCH!) Honkai material style*/
-	.honkai-material{
-		display: grid;
-		grid-template-columns: 15% 15% 15% 15%;
-		gap: 100px;
+		font-size: clamp(16px, 2.2vw, 22px);
+		color: black;
+		background: rgba(255,255,255,.55);
+		border-radius: 16px;
+		padding: 16px 20px;
+		margin: 32px 0 24px;
+		transition: color .2s, background .2s;}
+	#Notreal h5{ font-size: inherit; margin: 0; line-height: 1.5; }
+	#Notreal:hover{ color: aliceblue; background: rgba(0,0,0,.6); }
+
+/* How to buy + crystal image */
+	.how-to-buy{
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24px;
+		align-items: center;
 		justify-content: center;
-		float:left;
+		background: rgba(255,255,255,.55);
+		border-radius: 16px;
+		padding: 16px 20px;}
+	.how-to-buy p{ margin: 0; line-height: 1.7; }
+	.Crystal{ width: min(260px, 70vw); height: auto; border-radius: 12px; }
+
+/* Honkai material style */
+	#main_honkai-material{
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+		gap: 20px;
+		margin-top: 32px;}
+	.honkai-material{
 		text-align: center;
-		margin-top: 60px;
-		margin-left: 20px;
-		width: 300px;}
-	
-/*(DO NOT TOUCH!) Honkai material text style*/
-	.description{
-		margin-top: -57px;
-		margin-left: -120px;}
-	
-	
-/*(DO NOT TOUCH!) Buttom: More*/
-	#More{
+		background: rgba(255,255,255,.55);
+		border-radius: 16px;
+		padding: 14px 10px;
+		transition: transform .2s;}
+	.honkai-material:hover{ transform: translateY(-4px); }
+	.honkai-material img{ width: 100%; max-width: 180px; height: auto; }
+	.description{ margin: 8px 0 0; }
+
+/* Button: More */
+	#More{ text-align: center; margin: 32px 0 0; }
+	#More a{
+		display: inline-block;
 		background-color: darkgray;
-		position: absolute;
-		right: ;
-		left: 1500px;
-		top: ;
-		bottom:-620px ;
-		font-size: 30px;
-		list-style-type: none;}
-	
-	
-/*(Important) Footer style */
-	footer{
-		bottom: -1000px;}
-	
+		color: black;
+		font-size: 26px;
+		font-weight: 700;
+		text-decoration: none;
+		padding: 12px 40px;
+		border-radius: 14px;}
+	#More a:hover{ background: black; color: white; }
+	@media (max-width: 600px){
+		#main_honkai-material{ grid-template-columns: 1fr 1fr; gap: 12px; }
+		.description{ font-size: 13px; }
+	}
 </style>
 
 </head>
@@ -105,7 +91,7 @@
 	<div id="navigation-container"><a href="index.html">
 		<img src="Images/Honkai_Impact_3rd_logo(index, contact, aboutus, product).png"  alt="Logo" width="110" id="logo"></a>
 	<ul class="text">
-		<li><a href="#"><strong>| Home |</strong></a></li>
+		<li><a href="index.html" aria-current="page"><strong>Home</strong></a></li>
 		
 		<li><a href="aboutus.html"><strong>About</strong></a></li>
 		
@@ -119,9 +105,9 @@
 
 <!-- Navigation icon -->		  
 	<div class="nav-icon">
-		<i><a href="https://account.hoyoverse.com/#/login?cb_route=%2Faccount%2FaccountInfo" target="_blank"><i class="fa-regular fa-circle-user fa-2x"></i></a></i>
+		<a aria-label="HoYoverse account (real site)" href="https://account.hoyoverse.com/#/login?cb_route=%2Faccount%2FaccountInfo" target="_blank"><i class="fa-regular fa-circle-user fa-2x"></i></a>
 		
-		<i><a href="https://www.codashop.com/en-sg/honkai-impact-3" target="_blank"><i class="fa-solid fa-cart-shopping fa-2x"></i></a></i>
+		<a aria-label="Top up on Codashop (real site)" href="https://www.codashop.com/en-sg/honkai-impact-3" target="_blank"><i class="fa-solid fa-cart-shopping fa-2x"></i></a>
 		<p class="icontext"><strong>Warning!!</strong><br>Do not login<br> or buy anything</p>
 	</div>
 </nav>
@@ -129,22 +115,22 @@
 	
 	
 <!-- (DO NOT TOUCH!)Banner: Welcome to Honkai Impact 3rd Virtual E-shop -->
-<header>
-		<img src="Images/Gif/hersercher of sentience ult(honkai-impact-style).gif" alt="Banner" width="100%">
-		
-  		<a id="welcome"><h1>Welcome to Honkai impact <br>3rd Virtual E-shop</h1></a>
+<header class="banner">
+		<img src="Images/Gif/hersercher of sentience ult(honkai-impact-style).gif" alt="Herrscher of Sentience animation">
+		<div class="banner-text"><a id="welcome"><h1>Welcome to Honkai impact <br>3rd Virtual E-shop</h1></a></div>
 </header>
 	
 	
 	
 <!-- (DO NOT TOUCH!)Item: Honkai Material -->
-<main>
+<main class="wrap">
 <section>
 	<div id="Notreal">
 		<h5 style="text-align: center">This is a website shop about buying some of the in-game item called Honkai Impact 3rd.<strong> Warning</strong>..it not real!!<br>(bonus)Try touching this text and you will see what happen, other word have this function so try it and enjoy:)</h5>
 	</div>
 	
-		<p style="padding-left: 20px"><strong>Question:</strong> How to buy this, you ask?
+	<div class="how-to-buy">
+		<p><strong>Question:</strong> How to buy this, you ask?
 		<br><strong>Answer:</strong> You can buy using Online game currency called crystal.
 		<br>SG$-crystal
 		<br>1SG$-200Crystal
@@ -152,6 +138,7 @@
 		<br>10SG$-2000+100Crystal
 		<br>20SG$-4000+200Crystal</p>
 		<img src="Images/Crystal(index).Jpeg" alt="Crystal" class="Crystal">
+	</div>
 	
 </section>
 	
@@ -160,22 +147,22 @@
 	<div id="main_honkai-material">
 			
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Weapon Resonance.jpeg" alt="Weapon Resonance" width="200"><p class="description"><strong>Weapon Resonance</strong><br>(50Crystal x 1)</p></div>
+		<img src="Images/Honkai material/Weapon Resonance.jpeg" alt="Weapon Resonance"><p class="description"><strong>Weapon Resonance</strong><br>(50Crystal x 1)</p></div>
 			
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Honkai Piece.jpeg" alt="Honkai Piece" width="200"><p class="description"><strong>Honkai Piece</strong><br>(25Crystal x 1)</p></div>
+		<img src="Images/Honkai material/Honkai Piece.jpeg" alt="Honkai Piece"><p class="description"><strong>Honkai Piece</strong><br>(25Crystal x 1)</p></div>
 			
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Ancient Willpower.jpeg" alt="Ancient Willpower" width="200"><p class="description"><strong>Ancient Willpower</strong><br>(300Crystal x 1)</p></div>
+		<img src="Images/Honkai material/Ancient Willpower.jpeg" alt="Ancient Willpower"><p class="description"><strong>Ancient Willpower</strong><br>(300Crystal x 1)</p></div>
 				
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Valkyrie Gacha.jpeg" alt="Valkyrie Gacha" width="200"><p class="description"><strong>Valkyrie Gacha </strong><br>(100Crystal x 1)</p></div>
+		<img src="Images/Honkai material/Valkyrie Gacha.jpeg" alt="Valkyrie Gacha"><p class="description"><strong>Valkyrie Gacha </strong><br>(100Crystal x 1)</p></div>
 				
 		<div class="honkai-material">
-		<img src="Images/Honkai material/A Cake As Gorgeous As Dancing Petals.jpeg" alt="A Cake As Gorgeous As Dancing Petals" width="200"><p class="description"><strong>A Cake As Gorgeous As Dancing Petals</strong><br>(500Crystal x 1)</p></div>
+		<img src="Images/Honkai material/A Cake As Gorgeous As Dancing Petals.jpeg" alt="A Cake As Gorgeous As Dancing Petals"><p class="description"><strong>A Cake As Gorgeous As Dancing Petals</strong><br>(500Crystal x 1)</p></div>
 				
 		<div class="honkai-material">
-		<img src="Images/Honkai material/SSS Trial Card Option.jpeg" alt="SS Trial Card Option" width="200"><p class="description"><strong>SSS Trial Card Option</strong><br>(800Crystal x 1)</p></div>
+		<img src="Images/Honkai material/SSS Trial Card Option.jpeg" alt="SS Trial Card Option"><p class="description"><strong>SSS Trial Card Option</strong><br>(800Crystal x 1)</p></div>
 				
 	</div>
 </section>
@@ -186,7 +173,7 @@
 <!-- (DO NOT TOUCH!)buttom: More -->
 <section>
 	<div id="More">
-		<li><a href="products.html">More</a></li>
+		<a href="products.html">More items &rarr;</a>
 	</div>
 </section>
 </main>	
@@ -198,7 +185,7 @@
 <footer>
 		<p>Copyright&copy;2022 Honkai Impact 3rd Fan-made by Kok Jun Qi. Want to play Honkai Impact, click 
 
-		<a href="https://honkaiimpact3.hoyoverse.com/global/en-us/download?utm_source=fab" target="new" class="link"><strong>here</strong></a></p>
+		<a href="https://honkaiimpact3.hoyoverse.com/global/en-us/download?utm_source=fab" target="_blank" class="link"><strong>here</strong></a></p>
 		
 	<div class="footer-icon">
 		<a href="https://www.instagram.com/honkaiimpact3rd/" target="_blank"><i class="fa-brands fa-instagram"></i></a>

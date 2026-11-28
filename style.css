@@ -1,6 +1,9 @@
 @charset "utf-8";
-/* CSS style */
+/* CSS style — shared by every page.
+   2026 refresh: layout rebuilt with flexbox/grid so pages work on any screen size
+   (the 2022 version used absolute pixel positions for a 1920px screen). Look and hover effects kept. */
 
+*, *::before, *::after{ box-sizing: border-box; }
 
 /* Page style */
 body{
@@ -8,56 +11,79 @@ body{
 	padding: 0;
 	margin: 0;
 	background-image:url("Images/background image for all page(index, contact, aboutus, product).jpg");
-	font-family: 
-	 Consolas, "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", Monaco, "Courier New", "monospace";}
+	background-size: cover;
+	background-attachment: fixed;
+	font-family:
+	 Consolas, "Andale Mono", "Lucida Console", "Lucida Sans Typewriter", Monaco, "Courier New", monospace;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;}
+
+main{ flex: 1; }
+img, iframe{ max-width: 100%; }
+
+/* Shared content width */
+.wrap{
+	width: min(1200px, 100% - 32px);
+	margin: 0 auto;}
 
 
 /* Navigation bar style */
 nav{
-	position:absolute;
-	background-color: rgba(0,0,0,0.5);
-	height:80px;
-	width: 100%;}
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background-color: rgba(0,0,0,0.75);
+	backdrop-filter: blur(4px);
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 24px;}
+
+#navigation-container{
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex: 1;
+	min-width: 0;}
 
 /* Navigation Honkai impact 3rd logo style */
-nav img#logo{
-	margin-top: 14px;
-	margin-left: 40px;}
+nav img#logo{ display: block; width: 110px; height: auto; }
 
 /* Navigation Honkai impact 3rd logo Hover animation */
 #logo:hover{
 	background-image: url("Images/Gif/hersercher of sentience ult(honkai-impact-style).gif");
-	}
-
-/* Navigation style */
-#navigation-container{
-	margin-top: -10px;}
+	background-size: cover;}
 
 /* Navigation Home, About, Product and Contact style */
 .text{
 	list-style-type: none;
-	margin: 0;
+	margin: 0 auto;
 	padding: 0;
-	overflow: hidden;
-	width: 800px;
-	margin-left:auto;
-	margin-right:auto;
-	font-size: 20px;
-	margin-top: -55px;}
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	font-size: 18px;}
 
 /* Navigation Home, About, Product and Contact style */
 li a{
-	float: left;
+	display: block;
 	text-decoration: none;
 	color: white;
 	text-align: center;
-	padding: 10px 35px;}
+	padding: 10px 22px;
+	border-radius: 6px;}
 
 /* Navigation Home, About, Product, Hoyolab and Contact hover animation */
 li a:hover{
 	color: black;
 	background-color: white;
 	opacity: 70%;}
+
+/* Current page */
+li a[aria-current="page"]{ color: #ffd45e; }
 
 /* Navigation Hoyolab style */
 #hoyolab{
@@ -69,43 +95,69 @@ li a:hover{
 	color: white;
 	background-color: #553E90;
 	opacity: 100%;
-	border:3px solid black;}
+	outline: 3px solid black;}
 
 
 /* Navigation: circle user, cart shopping icon style */
 .nav-icon{
-	position: absolute;
-	right: 40px;
-	top: 15px;
-	padding: 10px;}
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	position: relative;}
+
+.nav-icon > i{ font-style: normal; }
 
 /*cart shopping */
 .fa-cart-shopping{
-	color: white;}
+	color: white;
+	transition: transform .15s;}
 
 /*cart shopping hover animation */
-.fa-cart-shopping:hover{
-	font-size: 40px;}
+.fa-cart-shopping:hover{ transform: scale(1.25); }
 
 /*circle user */
 .fa-circle-user{
-	color: white;}
+	color: white;
+	transition: transform .15s;}
 
 /*circle user hover animation */
-.fa-circle-user:hover{
-	font-size: 40px;}
+.fa-circle-user:hover{ transform: scale(1.25); }
 
 
 /* Navigation: text about icon link style */
 .icontext{
 	color: white;
-	position: absolute;
-	top: 50px;}
+	margin: 0;
+	font-size: 11px;
+	line-height: 1.25;}
 
 /* Navigation: text about icon link hover animation style */
 .icontext:hover{
 	background-image: url("Images/Gif/mei(style).gif");}
 
+
+/* Banner (header image with text on top) */
+header.banner{
+	position: relative;
+	display: grid;
+	place-items: center;
+	overflow: hidden;}
+
+header.banner > img{
+	display: block;
+	width: 100%;
+	max-height: 80vh;
+	object-fit: cover;}
+
+header.banner > .banner-text{
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	text-align: center;}
+
+header.banner > .banner-text > *{ margin: 0; }
 
 
 /* Footer style */
@@ -114,10 +166,10 @@ footer{
 	background-color: black;
 	color: white;
 	text-align: center;
-	height: 100px;
-	padding-top: 20px;
-	position: absolute;
-	bottom: -1000px;}
+	padding: 20px 16px;
+	margin-top: 48px;}
+
+footer p{ margin: 0 0 10px; }
 
 
 /* Link style */
@@ -133,30 +185,30 @@ footer{
 	padding-left: 15px;
 	padding-right: 15px;
 	font-size: 25px;
-	color: white;}
+	color: white;
+	transition: transform .15s, color .15s;}
 
 /* Social Media Icon hover animation Style */
+.fa-instagram:hover, .fa-facebook-f:hover, .fa-youtube:hover, .fa-twitter:hover, .fa-discord:hover{ transform: scale(1.2); }
 /* Instagram */
-.fa-instagram:hover{
-	font-size: 30px;
-	color:#8a3ab9;}
-
+.fa-instagram:hover{ color:#8a3ab9; }
 /* Facebook */
-.fa-facebook-f:hover{
-	font-size: 30px;
-	color:#3b5998;}
-
+.fa-facebook-f:hover{ color:#3b5998; }
 /* Twitter */
-.fa-twitter:hover{
-	font-size: 30px;
-	color: #00acee;}
-
+.fa-twitter:hover{ color: #00acee; }
 /* Youtube */
-.fa-youtube:hover{
-	font-size: 30px;
-	color: #FF0000;}
-
+.fa-youtube:hover{ color: #FF0000; }
 /* Discord */
-.fa-discord:hover{
-	font-size: 30px;
-	color: #7289DA;}
+.fa-discord:hover{ color: #7289DA; }
+
+
+/* ===================== Phones & tablets ===================== */
+@media (max-width: 900px){
+	nav{ position: relative; flex-wrap: wrap; padding: 8px 12px; }
+	#navigation-container{ flex-wrap: wrap; justify-content: center; }
+	nav img#logo{ width: 80px; }
+	.text{ font-size: 15px; }
+	li a{ padding: 8px 10px; }
+	.nav-icon{ position: absolute; top: 10px; right: 12px; }
+	.icontext{ display: none; }
+}
