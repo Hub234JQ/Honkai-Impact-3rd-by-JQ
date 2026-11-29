@@ -443,3 +443,8 @@ footer p{ margin: 0 0 14px; }
 
 /* Then vs now link (footer) */
 .then-now{ display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px dashed var(--line); font: 500 13px/1.3 var(--font-mono); }
+
+/* Comfortable tap targets (2026 testing round) */
+.grid-text a{ display: inline-block; padding: .4rem .2rem; }
+.grid-text input[type=checkbox]{ width: 24px !important; height: 24px !important; }
+#email a{ display: inline-block; padding: .35rem 0; }
