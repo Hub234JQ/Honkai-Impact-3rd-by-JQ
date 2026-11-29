@@ -1,8 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Honkai Impact 3rd Virtual E-shop: a fan-made in-game item store (student web project, 2022, refreshed 2026).">
 <title>Home</title>
 
 <meta name="theme-color" content="#090914">
@@ -12,7 +13,7 @@
 <script src="theme.js"></script>
 <link href="style.css" rel="stylesheet" type="text/css">
 
-<script src="https://kit.fontawesome.com/2baee78e46.js" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/2baee78e46.js" crossorigin="anonymous" defer></script>
 
 <style>
 /* ---------- Home ---------- */
@@ -32,8 +33,8 @@
 
 	/* EASTER EGG (2022): "touch" the text and it changes */
 	#Notreal{ padding: 26px 28px; transition: background .3s, border-color .3s, transform .3s; }
-	#Notreal h5{ font: 500 clamp(16px, 1.8vw, 19px)/1.65 var(--font-body); margin: 0; color: var(--text); text-align: left !important; }
-	#Notreal h5 strong{ color: var(--gold); }
+	#Notreal .notreal-text{ font: 500 clamp(16px, 1.8vw, 19px)/1.65 var(--font-body); margin: 0; color: var(--text); text-align: left !important; }
+	#Notreal .notreal-text strong{ color: var(--gold); }
 	#Notreal:hover{
 		background: linear-gradient(130deg, rgba(255,111,181,.28), rgba(179,107,255,.28), rgba(95,227,255,.22)), var(--panel-2);
 		border-color: var(--pink);
@@ -81,7 +82,7 @@
 <!-- Navigation Bar -->
 <nav>
 	<div id="navigation-container"><a href="index.html">
-		<img src="Images/Honkai_Impact_3rd_logo(index, contact, aboutus, product).png"  alt="Logo" width="110" id="logo"></a>
+		<img src="Images/web/logo.webp" alt="Honkai Impact 3rd E-shop home" width="110" height="66" id="logo"></a>
 	<ul class="text">
 		<li><a href="index.html" aria-current="page"><strong>Home</strong></a></li>
 		
@@ -109,7 +110,7 @@
 	
 <!-- (DO NOT TOUCH!)Banner: Welcome to Honkai Impact 3rd Virtual E-shop -->
 <header class="banner">
-		<img src="Images/Gif/hersercher of sentience ult(honkai-impact-style).gif" alt="Herrscher of Sentience animation">
+		<img src="Images/web/hero.webp" alt="Herrscher of Sentience animation" width="960" height="540" fetchpriority="high">
 		<div class="banner-text"><p class="eyebrow">Fan-made · est. 2022</p><a id="welcome"><h1 class="banner-title"><span>Welcome to Honkai Impact</span><span class="grad-text">3rd Virtual E-shop</span></h1></a><p class="hint">✨ hover the title</p></div>
 </header>
 	
@@ -120,7 +121,7 @@
 <section class="intro">
 	<div id="Notreal" class="glass">
 		<p class="eyebrow">⚠ Read me first</p>
-		<h5>This is a website shop about buying some of the in-game item called Honkai Impact 3rd.<strong> Warning</strong>..it not real!!<br>(bonus)Try touching this text and you will see what happen, other word have this function so try it and enjoy:)</h5>
+		<p class="notreal-text">This is a website shop about buying some of the in-game item called Honkai Impact 3rd.<strong> Warning</strong>..it not real!!<br>(bonus)Try touching this text and you will see what happen, other word have this function so try it and enjoy:)</p>
 	</div>
 	
 	<div class="how-to-buy glass">
@@ -135,7 +136,7 @@
 				<li><b>S$20</b><span>4,000 <em>+200</em></span></li>
 			</ul>
 		</div>
-		<img src="Images/Crystal(index).Jpeg" alt="Crystal" class="Crystal">
+		<img src="Images/web/crystal.webp" alt="Crystal" class="Crystal" width="120" height="120">
 	</div>
 	
 </section>
@@ -149,22 +150,22 @@
 	<div id="main_honkai-material">
 			
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Weapon Resonance.jpeg" alt="Weapon Resonance"><p class="description"><strong>Weapon Resonance</strong><span class="price">50 Crystal</span></p></div>
+		<img src="Images/Honkai material/Weapon Resonance.jpeg" alt="Weapon Resonance" width="192" height="192" loading="lazy"><p class="description"><strong>Weapon Resonance</strong><span class="price">50 Crystal</span></p></div>
 			
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Honkai Piece.jpeg" alt="Honkai Piece"><p class="description"><strong>Honkai Piece</strong><span class="price">25 Crystal</span></p></div>
+		<img src="Images/Honkai material/Honkai Piece.jpeg" alt="Honkai Piece" width="192" height="192" loading="lazy"><p class="description"><strong>Honkai Piece</strong><span class="price">25 Crystal</span></p></div>
 			
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Ancient Willpower.jpeg" alt="Ancient Willpower"><p class="description"><strong>Ancient Willpower</strong><span class="price">300 Crystal</span></p></div>
+		<img src="Images/Honkai material/Ancient Willpower.jpeg" alt="Ancient Willpower" width="192" height="192" loading="lazy"><p class="description"><strong>Ancient Willpower</strong><span class="price">300 Crystal</span></p></div>
 				
 		<div class="honkai-material">
-		<img src="Images/Honkai material/Valkyrie Gacha.jpeg" alt="Valkyrie Gacha"><p class="description"><strong>Valkyrie Gacha </strong><span class="price">100 Crystal</span></p></div>
+		<img src="Images/Honkai material/Valkyrie Gacha.jpeg" alt="Valkyrie Gacha" width="192" height="192" loading="lazy"><p class="description"><strong>Valkyrie Gacha </strong><span class="price">100 Crystal</span></p></div>
 				
 		<div class="honkai-material">
-		<img src="Images/Honkai material/A Cake As Gorgeous As Dancing Petals.jpeg" alt="A Cake As Gorgeous As Dancing Petals"><p class="description"><strong>A Cake As Gorgeous As Dancing Petals</strong><span class="price">500 Crystal</span></p></div>
+		<img src="Images/Honkai material/A Cake As Gorgeous As Dancing Petals.jpeg" alt="A Cake As Gorgeous As Dancing Petals" width="192" height="192" loading="lazy"><p class="description"><strong>A Cake As Gorgeous As Dancing Petals</strong><span class="price">500 Crystal</span></p></div>
 				
 		<div class="honkai-material">
-		<img src="Images/Honkai material/SSS Trial Card Option.jpeg" alt="SS Trial Card Option"><p class="description"><strong>SSS Trial Card Option</strong><span class="price">800 Crystal</span></p></div>
+		<img src="Images/Honkai material/SSS Trial Card Option.jpeg" alt="SS Trial Card Option" width="192" height="192" loading="lazy"><p class="description"><strong>SSS Trial Card Option</strong><span class="price">800 Crystal</span></p></div>
 				
 	</div>
 </section>
@@ -185,16 +186,14 @@
 	
 <!-- Footer -->
 <footer>
-		<p>Copyright&copy;2022 Honkai Impact 3rd Fan-made by Kok Jun Qi. Want to play Honkai Impact, click 
-
-		<a href="https://honkaiimpact3.hoyoverse.com/global/en-us/download?utm_source=fab" target="_blank" class="link"><strong>here</strong></a></p>
+		<p>Copyright&copy;2022 Honkai Impact 3rd Fan-made by Kok Jun Qi. Want to play? <a href="https://honkaiimpact3.hoyoverse.com/global/en-us/download?utm_source=fab" target="_blank" class="link"><strong>Download Honkai Impact 3rd</strong></a></p>
 		
 	<p class="then-now">Then vs now: <a class="link" href="original-2022/index.html">view the 2022 original of this page &rarr;</a></p>
 	<div class="footer-icon">
-		<a href="https://www.instagram.com/honkaiimpact3rd/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-		<a href="https://www.facebook.com/global.honkaiimpact/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-		<a href="https://twitter.com/HonkaiImpact3rd" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-		<a href="https://www.youtube.com/channel/UCko6H6LokKM__B03i5_vBQQ" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+		<a href="https://www.instagram.com/honkaiimpact3rd/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+		<a href="https://www.facebook.com/global.honkaiimpact/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+		<a href="https://twitter.com/HonkaiImpact3rd" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-twitter"></i></a>
+		<a href="https://www.youtube.com/channel/UCko6H6LokKM__B03i5_vBQQ" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
 	</div>
 </footer>
 </body>
